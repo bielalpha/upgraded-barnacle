@@ -1,0 +1,16 @@
+git clone -b main https://github.com/SigNoz/signoz.git && cd signoz/deploy/
+sudo apt install docker.io -y
+sudo systemctl enable docker
+sudo systemctl start docker
+sudo ./install.sh
+
+npm install --save @opentelemetry/api \
+                    @opentelemetry/auto-instrumentations-node \
+                    @opentelemetry/winston-transport
+
+npm install --save @opentelemetry/sdk-node@^0.208.0 \
+                    @opentelemetry/exporter-logs-otlp-http@^0.208.0 \
+                    @opentelemetry/instrumentation-winston@^0.53.0 \
+                    @opentelemetry/winston-transport@^0.19.0 \
+                    winston@^3.18.3 \
+                    express@^5.2.1
