@@ -2,6 +2,7 @@ git clone -b main https://github.com/SigNoz/signoz.git && cd signoz/deploy/
 sudo apt install docker.io -y
 sudo systemctl enable docker
 sudo systemctl start docker
+
 sudo ./install.sh
 
 npm install --save @opentelemetry/api \
